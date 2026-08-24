@@ -59,7 +59,7 @@ Run 1 is your Lab-1 branch — the numbers you already reported. Run 2 is commit
 
 | | Run 1 (Lab 1) | Run 2 (commit 4) |
 |---|---|---|
-| Smells introduced | 4 | 0 |
+| Smells introduced | 4 | 2 |
 | Lines changed, `git diff --shortstat -w` | 189 | 51 |
 | Lines changed, **raw** (no `-w`) | 307 | 51 |
 | Functions reached | 6 | 2 |
@@ -76,7 +76,7 @@ Commit 3 (the refactor) on its own: 231 lines `-w`, 281 raw.
 Commit 3 fixed the **Primitive Obsession** (and **Data Clump**) smell on the snake state (variables `body`, `dir`, `score`, `lastBombScore`). Previously, adding a second player required copying all these variables, duplicating collision detection logic, and duplicating movement execution code blocks in `Game::move()`. By refactoring the state into a `std::vector<PlayerSnake>`, the snake count became parameterized. Modifying code for multiple snakes now costs only a simple loop over the collection rather than copy-pasting entire sections of game logic.
 
 **Q2. Compare commit 4 to your Lab-1 diff.**
-In Lab 1, adding Player 2 was extremely expensive: it required duplicating collision detection logic and movement updates (introducing 2 large blocks of copy-pasted code), which bloated `Game::move()` to 125 lines and introduced multiple code smells. In Commit 4, since the structure was already generalized to handle any number of snakes, adding Player 2 only required pushing a second `PlayerSnake` configuration in `Game::init()` and mapping WASD keys in `Game::processInput()`. The logic in `move()`, `draw()`, and collision checking remained completely untouched and reused dynamically. The cost of adding the feature went from a massive, bug-prone copy-paste modification (209 lines raw) to a simple configuration addition (44 lines raw).
+In Lab 1, adding Player 2 was extremely expensive: it required duplicating collision detection logic and movement updates (introducing 2 large blocks of copy-pasted code), which bloated `Game::move()` to 125 lines and introduced multiple code smells. In Commit 4, since the structure was already generalized to handle any number of snakes, adding Player 2 only required pushing a second `PlayerSnake` configuration in `Game::init()` and mapping WASD keys in `Game::processInput()`. The logic in `move()`, `draw()`, and collision checking remained completely untouched and reused dynamically. The cost of adding the feature went from a massive, bug-prone copy-paste modification (209 lines raw) to a simple configuration addition (44 lines raw). However, Commit 4 still introduced 2 code smells: **Duplicate Code** in `Game::init()` (redundant `PlayerSnake` setup blocks) and **Duplicate Code / Nested Conditionals** in `Game::processInput()` (repeated `snakes.size() > 1` checks and hardcoded indexing).
 
 ---
 
